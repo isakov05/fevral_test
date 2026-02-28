@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>All Posts</h2>
+
+{% if request.user.is_authenticated %}
+    <a href="{% url 'mini_blogs:post_create' %}">Create Post</a>
+    <hr>
+{% endif %}
+
+{% for post in posts %}
+    <div>
+        <h3>
+            <a href="{% url 'mini_blogs:post_detail' post.id %}">
+                {{ post.title }}
+            </a>
+        </h3>
+
+        <p>{{ post.content|truncatewords:20 }}</p>
+
+        <small>
+            Author: {{ post.author.email }} |
+            {{ post.created_at }}
+        </small>
+
+        <hr>
+    </div>
+{% empty %}
+    <p>No posts yet.</p>
+{% endfor %}
+
+{% endblock %}

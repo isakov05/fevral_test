@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Blog</title>
+</head>
+<body>
+
+    <h1>
+        <a href="{% url 'mini_blogs:post_list' %}">
+            Mini Blog
+        </a>
+    </h1>
+
+    <hr>
+    <div class="d-flex align-items-center">
+
+        {% if request.user.is_authenticated %}
+            <span class="text-light me-3">
+                {{ request.user.email }}
+            </span>
+
+            <a class="btn btn-outline-light btn-sm"
+               href="{% url 'accounts:logout' %}">
+                Logout
+            </a>
+
+        {% else %}
+            <a class="btn btn-outline-light btn-sm me-2"
+               href="{% url 'accounts:login' %}">
+                Login
+            </a>
+
+            <a class="btn btn-success btn-sm"
+               href="{% url 'accounts:register' %}">
+                Register
+            </a>
+        {% endif %}
+
+    </div>
+    {% if request.user.is_authenticated %}
+        <p>
+            Welcome, {{ request.user.email }} |
+            <a href="{% url 'mini_blogs:post_create' %}">Create Post</a> |
+            <a href="{% url 'accounts:logout' %}">Logout</a>
+        </p>
+    {% else %}
+        <p>
+            <a href="{% url 'accounts:login' %}">Login</a> |
+            <a href="{% url 'accounts:register' %}">Register</a>
+        </p>
+    {% endif %}
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>
